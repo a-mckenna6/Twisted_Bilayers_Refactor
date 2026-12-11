@@ -1,0 +1,36 @@
+
+* TD List 
+ - initialize the repo and give it a version number:
+#+begin_src bash
+  git init 
+  git branch -M main 
+  git add .
+  git commit -am "First Commit!"
+  git tag -a "v1.0.0" -m "v1.0.0" 
+#+end_src
+
+6. Update [[./pyproject.toml]] and (if needed) [[./setup.py]], you may want to see [[id:89ebe546-343a-41d9-b227-39541947cd44][Publishing Python Modules]]. 
+7. Build and test the container 
+#+begin_src bash
+  docker build \
+    --build-arg UID=$(id -u) \
+    --build-arg GID=$(id -g) \
+    -f src/Dockerfile -t ex-gh-pypi .
+
+  # xhost +local:docker
+  docker run --rm \
+    -v ".:/app" \
+    --user="$(id -u):$(id -g)" \
+    -e DISPLAY=$DISPLAY \
+    -v /tmp/.X11-unix:/tmp/.X11-unix \
+    -it ex-gh-pypi python3 -m src.new_project 
+#+end_src
+
+8. Push it to github with it's tag
+#+begin_src bash
+  ssh -T git@github.com
+  git remote add origin <repo url> 
+  git push -u origin main --tags 
+#+end_src
+
+

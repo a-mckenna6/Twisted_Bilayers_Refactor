@@ -1,0 +1,8 @@
+numpy 
+sympy
+scipy
+matplotlib
+progressbar2
+tabulate 
+json-with-comments
+
